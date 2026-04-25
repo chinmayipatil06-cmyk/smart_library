@@ -1,0 +1,16 @@
+<h2>Issued Books</h2>
+
+<ul>
+    {% for i in issues %}
+        <li>
+            {{ i.book.title }} - {{ i.student.name }}
+
+            <!-- Correct return link -->
+            <a href="/return/{{ i.id }}/">Return</a>
+        </li>
+    {% endfor %}
+</ul>
+<h3>Popular Books</h3>
+{% for book in popular_books %}
+  <p>{{ book.book }} - {{ book.count }}</p>
+{% endfor %}

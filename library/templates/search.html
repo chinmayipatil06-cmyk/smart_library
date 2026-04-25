@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Search Books</title>
+
+    <style>
+        body {
+            font-family: Arial;
+            text-align: center;
+            background: #f4f6f9;
+        }
+
+        header {
+            background: #2c3e50;
+            color: white;
+            padding: 15px;
+        }
+
+        .box {
+            margin-top: 40px;
+        }
+
+        input {
+            width: 300px;
+            padding: 10px;
+            border-radius: 5px;
+            border: 1px solid #ccc;
+        }
+
+        button {
+            padding: 10px 15px;
+            background: #1abc9c;
+            border: none;
+            color: white;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background: #16a085;
+        }
+
+        .results {
+            margin-top: 30px;
+        }
+
+        .book {
+            background: white;
+            width: 300px;
+            margin: 10px auto;
+            padding: 10px;
+            border-radius: 8px;
+            box-shadow: 0px 2px 5px rgba(0,0,0,0.1);
+        }
+    </style>
+</head>
+
+<body>
+
+<header>
+    <h2>🔍 Search Books</h2>
+</header>
+
+<div class="box">
+    <form method="GET">
+        <input type="text" name="q" placeholder="Enter book name..." value="{{ request.GET.q }}">
+        <button type="submit">Search</button>
+    </form>
+</div>
+
+<!-- RESULTS -->
+<div class="results">
+
+    {% if books %}
+        <h3>📚 Results</h3>
+
+        {% for book in books %}
+            <div class="book">
+                <h4>{{ book.title }}</h4>
+                <p>Author: {{ book.author }}</p>
+                <p>
+                    {% if book.available %}
+                        ✅ Available
+                    {% else %}
+                        ❌ Not Available
+                    {% endif %}
+                </p>
+            </div>
+        {% endfor %}
+
+    {% elif request.GET.q %}
+        <p>No books found 😢</p>
+    {% endif %}
+
+</div>
+
+</body>
+</html>

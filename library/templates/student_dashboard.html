@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Student Dashboard</title>
+    <link rel="stylesheet" href="/static/css/style.css">
+</head>
+<body>
+
+<h2>Available Books</h2>
+
+<ul>
+    {% for book in books %}
+        <li>{{ book.title }} - {{ book.author }} - 
+        {% if book.available %}Available{% else %}Not Available{% endif %}
+        </li>
+    {% endfor %}
+</ul>
+
+<h2>My Books</h2>
+<ul>
+    {% for i in issued %}
+        <li>{{ i.book.title }} | Due: {{ i.due_date }}</li>
+    {% endfor %}
+</ul>
+
+</body>
+</html>

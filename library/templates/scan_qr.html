@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Scan QR - Smart Library</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            text-align: center;
+            background: #f4f6f9;
+        }
+
+        header {
+            background: #2c3e50;
+            color: white;
+            padding: 15px;
+        }
+
+        #reader {
+            width: 300px;
+            margin: auto;
+            margin-top: 30px;
+        }
+
+        .result {
+            margin-top: 20px;
+            font-size: 18px;
+            color: green;
+        }
+
+        .btn {
+            margin-top: 20px;
+            padding: 10px 15px;
+            background: #1abc9c;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+
+        .btn:hover {
+            background: #16a085;
+        }
+    </style>
+</head>
+
+<body>
+
+<header>
+    <h2>📷 QR Code Scanner</h2>
+</header>
+
+<div id="reader"></div>
+
+<div class="result" id="result">Scan a book QR code...</div>
+
+<button class="btn" onclick="location.reload()">🔄 Restart Scanner</button>
+
+<!-- QR Scanner Library -->
+<script src="https://unpkg.com/html5-qrcode"></script>
+
+<script>
+    function onScanSuccess(decodedText, decodedResult) {
+        document.getElementById("result").innerHTML =
+            "📚 Book ID / Data: <b>" + decodedText + "</b>";
+
+        // Example: send data to Django backend (optional)
+        // window.location.href = "/issue_book/?qr=" + decodedText;
+
+        html5QrcodeScanner.clear(); // stop scanning after success
+    }
+
+    function onScanFailure(error) {
+        // ignore scan errors (normal)
+    }
+
+    let html5QrcodeScanner = new Html5QrcodeScanner(
+        "reader",
+        { fps: 10, qrbox: 250 }
+    );
+
+    html5QrcodeScanner.render(onScanSuccess, onScanFailure);
+</script>
+
+</body>
+</html>

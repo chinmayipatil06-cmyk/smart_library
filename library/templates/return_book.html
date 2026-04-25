@@ -1,0 +1,17 @@
+<html>
+<head>
+<link rel="stylesheet" href="/static/css/style.css">
+<meta http-equiv="refresh" content="2;url=/admin_dashboard/">
+</head>
+<body>
+
+<h2>Return Book</h2>
+<p>Book returned successfully ✅</p>
+<p>Redirecting...</p>
+<h3>Your Fine: ₹{{ fine }}</h3>
+
+<a href="upi://pay?pa=yourupi@upi&pn=Library&am={{ fine }}">
+    <button>Pay Fine via UPI</button>
+</a>
+</body>
+</html>
